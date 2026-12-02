@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+	<html>
+		<head>
+			<style>
+				* {
+					box-sizing: border-box;
+				}
+
+				body {
+					background-color: rgb(27,27,27);
+				}
+
+				.content-template-buttons-container {
+					display: flex;
+					flex-direction: center;
+					background-color: dodgerblue;
+				}
+
+				.text-info-container {
+					display: flex;
+					flex-direction: column;
+					padding: 20px;
+					background-color: #ea6767;
+
+					#title-textarea {
+						padding: 0;
+					}
+				}
+
+				.content-template-buttons-container div {
+					background-color: #f1f1f1;
+					margin: 10px;
+					padding: 20px;
+					font-size: 30px;
+					min-height: 600px;
+				}
+
+				.content-template-buttons-container button {
+					border: none;
+					background-color: #04AA6D;
+					padding: 15px 20px;
+					text-align: center;
+				}
+
+				.content-template-buttons-container button:hover {					background-color: #ef1313;
+					color: white;
+				}
+
+				#template-textarea {
+					width: 100%;
+					height: 100%;
+					resize: none;
+				}
+
+				#extra-info-email {
+					width: 100%;
+					height: 15rem;
+					resize: none;
+				}
+
+				.extra-info-container {
+					input {
+						background-color: rgb(255,255,255);
+						border: none;
+					}
+				}
+
+
+			</style>
+		</head>
+		<body>
+			<div class="main-container">
+				<div class="content-template-buttons-container">
+					<div class="text-info-container" style="flex-grow: 1">
+						<textarea style="flex-grow: 1" id="title-textarea">XXSYSTEMXX - XXERRORXX</textarea>
+						<textarea style="flex-grow: 1" id="template-textarea"></textarea>
+					</div>
+					<div style="flex-grow: 1">
+						<button onclick="add_password_text()">Password</button>
+						<button onclick="add_password_text()">Unlock</button>
+						<button onclick="add_password_text()">Query</button>
+					</div>
+				</div>
+				<div class="extra-info-container">
+					<button onclick="send_email()">email</button>
+					<textarea id="extra-info-email" readonly></textarea>
+				</div>
+			</div>
+		</body>
+	</html>
