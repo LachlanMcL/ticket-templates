@@ -114,5 +114,44 @@ const add_strawberry_text = () => {
 const add_hazelnut_text = () => {
 	template_textarea.value += hazelnut_text
 }
+
+const send_email = () => {
+	console.log("in send_email function")
+	const customer_email = get_customer_email()
+	console.log(customer_email)
+	const customer_name = get_customer_name()
+	const order_details = get_order_details()
+	extra_info_email.value = `Hi ${customer_name},
+
+
+Recipt for order from Ice Cream Shop:
+${order_details}
+
+
+
+
+Thank you for your purchase! :)
+`
+}
+
+get_customer_email = () => {
+	const get_email_name_regex = new RegExp("Email:(.+)")
+	const current_order_template_value = template_textarea.value
+	const email = get_email_name_regex.exec(current_order_template_value)[1]
+	return email
+}
+
+get_customer_name = () => {
+	const get_name_regex = new RegExp("Name:(.+)")
+	const current_order_template_value = template_textarea.value
+	const name = get_name_regex.exec(current_order_template_value)[1]
+	return name
+}
+get_order_details = () => {
+	const get_order_details_regex = new RegExp("----ORDER DETAILS----(.*)", "s")
+	const current_order_template_value = template_textarea.value
+	const order_details = get_order_details_regex.exec(current_order_template_value)[1]
+	return order_details
+}
 </script>
 </html>
