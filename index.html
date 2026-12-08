@@ -81,7 +81,7 @@
 						<button onclick="add_hazelnut_text()">Hazelnut</button>					</div>
 				</div>
 				<div class="extra-info-container">
-					<button onclick="send_email()">email recipt</button>
+					<button onclick="send_email()">email receipt</button>
 					<textarea id="extra-info-email" readonly></textarea>
 				</div>
 			</div>
@@ -90,29 +90,68 @@
 const template_textarea = document.getElementById("template-textarea")
 const extra_info_container = document.getElementsByClassName("extra-info-container")[0]
 const extra_info_email = document.getElementById("extra-info-email")
+const title_textarea = document.getElementById("title-textarea")
 
 //text templates for buttons
-const chocolate_text = `$9.99:	Chocolate Ice Cream\n`
-const strawberry_text = `$7.99:	Strawberry Ice Cream\n`
-const hazelnut_text = `$5.99:	Hazelnut Ice Cream\n`
+const chocolate = {
+	text : `Chocolate Ice Cream\n`,
+	cost : 9.99
+}
+const strawberry = {
+	text : `Strawberry Ice Cream\n`,
+	cost : 7.99
+}
+const hazelnut = {
+	text : `Hazelnut Ice Cream\n`,
+	cost : 5.99
+}
 
 //iniitial set up of the template
-template_textarea.value = `Name:
-Phone Number:
-Email:
+template_textarea.value = `Name:Joe Blogs
+Phone Number:02123456789
+Email:Joe.Blogs@gmail.com
 
 ----ORDER DETAILS----
 
 `
 
+const templates = {
+	DEFAULT: 0,
+	CHOCOLATE: 1,
+	STRAWBERRY: 2,
+	HAZELNUT: 3,
+}
+
+let last_template_selected = templates.DEFAULT
+
+const ticket_number = String(Math.floor(Math.random() * 1000))
+const title_ticket_number = `#${ticket_number}`
+let total_cost = 0.00
+
+const update_title = () => {
+	total_cost_two_decimals = total_cost.toFixed(2)
+	title_textarea.value = `${title_ticket_number} - $${total_cost_two_decimals}`
+}
+
+update_title() //set default title on page open
+
 const add_chocolate_text = () => {
-	template_textarea.value += chocolate_text	
+	template_textarea.value += `$${chocolate.cost}:	${chocolate.text}`
+	total_cost += chocolate.cost
+	update_title()
+	last_template_selected = templates.CHOCOLATE
 }
 const add_strawberry_text = () => {
-	template_textarea.value += strawberry_text
+	template_textarea.value += `$${strawberry.cost}:	${strawberry.text}`
+	total_cost += strawberry.cost
+	update_title()
+	last_template_selected = templates.STRAWBERRY
 }
 const add_hazelnut_text = () => {
-	template_textarea.value += hazelnut_text
+	template_textarea.value += `$${hazelnut.cost}:	${hazelnut.text}`
+	total_cost += hazelnut.cost
+	update_title()
+	last_template_selected = templates.HAZELNUT
 }
 
 const send_email = () => {
@@ -126,7 +165,8 @@ const send_email = () => {
 
 Recipt for order from Ice Cream Shop:
 ${order_details}
-
+------------------
+TOTAL:	${total_cost.toFixed(2)}
 
 
 
