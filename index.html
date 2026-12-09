@@ -160,10 +160,15 @@ const send_email = () => {
 	console.log(customer_email)
 	const customer_name = get_customer_name()
 	const order_details = get_order_details()
-	extra_info_email.value = `Hi ${customer_name},
+	if (customer_email === null || customer_name === null){
+		alert("Customer email or name missing")
+		return
+	}
+
+	const email_body = `Hi ${customer_name},
 
 
-Recipt for order from Ice Cream Shop:
+Reciept for order from Ice Cream Shop:
 ${order_details}
 ------------------
 TOTAL:	${total_cost.toFixed(2)}
@@ -172,6 +177,9 @@ TOTAL:	${total_cost.toFixed(2)}
 
 Thank you for your purchase! :)
 `
+
+	location.href = `mailto:${customer_email}?subject=Reciept for order from Ice Cream Shop&body=${email_body}`
+
 }
 
 get_customer_email = () => {
