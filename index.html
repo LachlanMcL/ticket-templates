@@ -165,10 +165,10 @@ const send_email = () => {
 		return
 	}
 
-	const email_body = `Hi ${customer_name},
+	const email_body = (`Hi ${customer_name},
 
 
-Reciept for order from Ice Cream Shop:
+Receipt for order from Ice Cream Shop:
 ${order_details}
 ------------------
 TOTAL:	${total_cost.toFixed(2)}
@@ -176,9 +176,9 @@ TOTAL:	${total_cost.toFixed(2)}
 
 
 Thank you for your purchase! :)
-`
+`).replaceAll("\n", "%0A")
 
-	location.href = `mailto:${customer_email}?subject=Reciept for order from Ice Cream Shop&body=${email_body}`
+	location.href = `mailto:${customer_email}?subject=Receipt for order from Ice Cream Shop&body=${email_body}`
 
 }
 
