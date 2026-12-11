@@ -27,13 +27,6 @@
 					}
 				}
 
-				.content-template-buttons-container div {
-					background-color: #f1f1f1;
-					margin: 10px;
-					padding: 20px;
-					font-size: 30px;
-					min-height: 600px;
-				}
 
 				.content-template-buttons-container button {
 					border: none;
@@ -44,6 +37,7 @@
 
 				.content-template-buttons-container button:hover {					background-color: #ef1313;
 					color: white;
+					background-color: #81ef13;
 				}
 
 				#template-textarea {
@@ -65,6 +59,25 @@
 					}
 				}
 
+				.template-buttons {
+					display: flex;
+					flex-direction: column;
+					row-gap: 10px;
+					min-height: 600px;
+					background-color: #f1f1f1;
+					margin: 10px;
+					padding: 20px;
+					font-size: 30px;
+				}
+
+				.utility-buttons button {
+					background-color: rgb(150, 79, 79);
+				}
+
+				.utility-buttons button:hover {
+					background-color: rgb(198, 79, 79);
+				}
+
 
 			</style>
 		</head>
@@ -75,21 +88,21 @@
 						<textarea style="flex-grow: 1" id="title-textarea">TICKET_NUMBER - TOTAL</textarea>
 						<textarea style="flex-grow: 1" id="template-textarea"></textarea>
 					</div>
-					<div style="flex-grow: 1">
-						<button onclick="add_chocolate_text()">Chocolate</button>
-						<button onclick="add_strawberry_text()">Strawberry</button>
-						<button onclick="add_hazelnut_text()">Hazelnut</button>					</div>
-				</div>
-				<div class="extra-info-container">
-					<button onclick="send_email()">email receipt</button>
-					<textarea id="extra-info-email" readonly></textarea>
+					<div class="template-buttons">
+						<div class="utility-buttons">
+							<button onclick="send_email()">email receipt</button>
+						</div>
+						<div>
+							<button onclick="add_chocolate_text()">Chocolate</button>
+							<button onclick="add_strawberry_text()">Strawberry</button>
+							<button onclick="add_hazelnut_text()">Hazelnut</button>					
+						</div>
+					</div>
 				</div>
 			</div>
 		</body>
 <script>
 const template_textarea = document.getElementById("template-textarea")
-const extra_info_container = document.getElementsByClassName("extra-info-container")[0]
-const extra_info_email = document.getElementById("extra-info-email")
 const title_textarea = document.getElementById("title-textarea")
 
 //text templates for buttons
