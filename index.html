@@ -90,6 +90,7 @@
 					</div>
 					<div class="template-buttons">
 						<div class="utility-buttons">
+							<button onClick="reset_template_content()">Reset</button>
 							<button onclick="send_email()">email receipt</button>
 						</div>
 						<div>
@@ -208,11 +209,39 @@ get_customer_name = () => {
 	const name = get_name_regex.exec(current_order_template_value)[1]
 	return name
 }
+
+get_customer_number = () => {
+	const get_number_regex = new RegExp("Phone Number:(.+)")
+	const current_order_template_value = template_textarea.value
+	const number = get_number_regex.exec(current_order_template_value)[1]
+	return number
+}
+
 get_order_details = () => {
 	const get_order_details_regex = new RegExp("----ORDER DETAILS----(.*)", "s")
 	const current_order_template_value = template_textarea.value
 	const order_details = get_order_details_regex.exec(current_order_template_value)[1]
 	return order_details
 }
+
+const reset_template_content = () => {
+	name = get_customer_name()
+	email = get_customer_email()
+	number = get_customer_number()
+
+	template_textarea.value = `Name:${name}
+Phone Number:${number}
+Email:${email}
+
+----ORDER DETAILS----
+
+`
+	
+	total_cost = 0.00
+	update_title()
+	last_template_selected = templates.DEFAULT
+		
+}
+
 </script>
 </html>
