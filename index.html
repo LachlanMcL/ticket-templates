@@ -12,7 +12,7 @@
 
 				.content-template-buttons-container {
 					display: flex;
-					flex-direction: center;
+					justify-content: center;
 					background-color: dodgerblue;
 				}
 
@@ -21,6 +21,7 @@
 					flex-direction: column;
 					padding: 20px;
 					background-color: #ea6767;
+					min-width: 50vmax;
 
 					#title-textarea {
 						padding: 0;
@@ -35,7 +36,7 @@
 					text-align: center;
 				}
 
-				.content-template-buttons-container button:hover {					background-color: #ef1313;
+				.content-template-buttons-container button:hover {					
 					color: white;
 					background-color: #81ef13;
 				}
@@ -78,6 +79,18 @@
 					background-color: rgb(198, 79, 79);
 				}
 
+				.grid-buttons {
+					display: grid;
+					grid-template-columns: 1fr 1fr 1fr 1fr;
+				}
+
+				@media (max-width: 800px) {
+					.grid-buttons {
+						display: flex;
+						flex-wrap: wrap;
+					}
+				}
+
 
 			</style>
 		</head>
@@ -89,11 +102,11 @@
 						<textarea style="flex-grow: 1" id="template-textarea"></textarea>
 					</div>
 					<div class="template-buttons">
-						<div class="utility-buttons">
+						<div class="utility-buttons grid-buttons">
 							<button onClick="reset_template_content()">Reset</button>
 							<button onclick="send_email()">email receipt</button>
 						</div>
-						<div>
+						<div class="grid-buttons">
 							<button onclick="add_chocolate_text()">Chocolate</button>
 							<button onclick="add_strawberry_text()">Strawberry</button>
 							<button onclick="add_hazelnut_text()">Hazelnut</button>					
