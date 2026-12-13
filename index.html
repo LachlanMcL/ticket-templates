@@ -7,24 +7,22 @@
 				}
 
 				body {
-					background-color: rgb(27,27,27);
+					/*background-color: rgb(27,27,27);*/
 				}
 
 				.content-template-buttons-container {
 					display: flex;
 					justify-content: center;
-					background-color: dodgerblue;
+					/*background-color: dodgerblue;*/
 				}
 
 				.text-info-container {
 					display: flex;
 					flex-direction: column;
-					padding: 20px;
-					background-color: #ea6767;
-					min-width: 50vmax;
 
-					#title-textarea {
-						padding: 0;
+					textarea {
+						background-color: #585252;
+						color: white;
 					}
 				}
 
@@ -47,10 +45,12 @@
 					resize: none;
 				}
 
-				#extra-info-email {
-					width: 100%;
-					height: 15rem;
+				textarea {
 					resize: none;
+				}
+
+				textarea:focus {
+					border-color: #0470E2;	
 				}
 
 				.extra-info-container {
@@ -66,13 +66,12 @@
 					row-gap: 10px;
 					min-height: 600px;
 					background-color: #f1f1f1;
-					margin: 10px;
 					padding: 20px;
 					font-size: 30px;
 				}
 
 				.utility-buttons button {
-					background-color: rgb(150, 79, 79);
+					background-color: rgb(150, 94, 94);
 				}
 
 				.utility-buttons button:hover {
@@ -91,17 +90,38 @@
 					}
 				}
 
+				.responsive-container {
+					border-radius: 25px;
+					background-color: #585252;
+					padding: 20px;
+					min-width: 48vmax;
+					margin-inline: 10px; 
+				}
+
+				.responsive-container-active {
+					border: #f77969 solid 1px;
+				}
+
+				.black-grid-background {
+				background-color: #000000;
+				background-image:
+					linear-gradient(to right, #ffffff1a 1px, transparent 1px),
+					linear-gradient(to bottom, #ffffff1a 1px, transparent 1px);
+				background-size: 24px 24px; /* contrrols the size of the grid squares */
+				height: 50vh;
+				width: 100%;
+				}
 
 			</style>
 		</head>
-		<body>
+		<body class="black-grid-background">
 			<div class="main-container">
 				<div class="content-template-buttons-container">
-					<div class="text-info-container" style="flex-grow: 1">
-						<textarea style="flex-grow: 1" id="title-textarea">TICKET_NUMBER - TOTAL</textarea>
-						<textarea style="flex-grow: 1" id="template-textarea"></textarea>
+					<div class="text-info-container responsive-container responsive-container-active" >
+						<textarea id="title-textarea">TICKET_NUMBER - TOTAL</textarea>
+						<textarea id="template-textarea"></textarea>
 					</div>
-					<div class="template-buttons">
+					<div class="template-buttons responsive-container">
 						<div class="utility-buttons grid-buttons">
 							<button onClick="reset_template_content()">Reset</button>
 							<button onclick="send_email()">email receipt</button>
