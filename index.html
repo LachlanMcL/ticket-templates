@@ -2,6 +2,20 @@
 	<html>
 		<head>
 			<style>
+				:root {
+					--bg-dark: #1e1e1e;
+					--bg-panel: #2b2b2b;
+					--bg-panel-light: #3a3a3a;
+					--accent-green: #04AA6D;
+					--accent-green-hover: #6ee87f;
+					--accent-red: #c15b5b;
+					--accent-red-hover: #e36d6d;
+					--text-light: #ffffff;
+					--text-muted: #cfcfcf;
+					--border-focus: #0470E2;
+					--radius: 12px;
+				}
+
 				* {
 					box-sizing: border-box;
 				}
@@ -16,22 +30,23 @@
 					/*background-color: dodgerblue;*/
 				}
 
+				.responsive-container {
+					border-radius: 25px;
+					background-color: var(--bg-panel);
+					padding: 20px;
+					min-width: 450px;
+					min-height: 600px;
+					width: 100%;
+					margin-inline: 10px; 
+				}
+
+				.responsive-container-active {
+					border: #f77969 solid 1px;
+				}
+
 				.text-info-container {
 					display: flex;
 					flex-direction: column;
-
-					textarea {
-						background-color: #585252;
-						color: white;
-					}
-				}
-
-
-				.content-template-buttons-container button {
-					border: none;
-					background-color: #04AA6D;
-					padding: 15px 20px;
-					text-align: center;
 				}
 
 				.content-template-buttons-container button:hover {					
@@ -46,11 +61,21 @@
 				}
 
 				textarea {
+					width: 100%;
+					border: none;
+					outline: none;
+					border-radius: var(--radius);
+					background-color: var(--bg-panel-light);
+					padding: 12px;
+					margin-bottom: 15px;
+					color: var(--text-light);
+					font-size: 15px;
 					resize: none;
 				}
 
 				textarea:focus {
-					border-color: #0470E2;	
+					border: 2px solid var(--border-focus);
+						
 				}
 
 				.extra-info-container {
@@ -65,17 +90,17 @@
 					flex-direction: column;
 					row-gap: 10px;
 					min-height: 600px;
-					background-color: #f1f1f1;
+					background-color: var(--bg-panel);
 					padding: 20px;
 					font-size: 30px;
 				}
 
 				.utility-buttons button {
-					background-color: rgb(150, 94, 94);
+					background-color: var(--accent-green);
 				}
 
 				.utility-buttons button:hover {
-					background-color: rgb(198, 79, 79);
+					background-color: var(--accent-green-hover);
 				}
 
 				.grid-buttons {
@@ -90,17 +115,6 @@
 					}
 				}
 
-				.responsive-container {
-					border-radius: 25px;
-					background-color: #585252;
-					padding: 20px;
-					min-width: 48vmax;
-					margin-inline: 10px; 
-				}
-
-				.responsive-container-active {
-					border: #f77969 solid 1px;
-				}
 
 				.black-grid-background {
 				background-color: #000000;
