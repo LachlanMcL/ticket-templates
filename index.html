@@ -155,10 +155,7 @@
 							<button onClick="reset_template_content()">Reset</button>
 							<button onclick="send_email()">email receipt</button>
 						</div>
-						<div class="grid-buttons">
-							<button onclick="add_chocolate_text()">Chocolate</button>
-							<button onclick="add_strawberry_text()">Strawberry</button>
-							<button onclick="add_hazelnut_text()">Hazelnut</button>					
+						<div class="grid-buttons" id="text-buttons">
 						</div>
 					</div>
 				</div>
@@ -167,38 +164,26 @@
 <script>
 const template_textarea = document.getElementById("template-textarea")
 const title_textarea = document.getElementById("title-textarea")
+const text_buttons = document.getElementById("text-buttons")
 
 //text templates for buttons
-const chocolate = {
-	text : `Chocolate Ice Cream\n`,
-	cost : 9.99
-}
-const strawberry = {
-	text : `Strawberry Ice Cream\n`,
-	cost : 7.99
-}
-const hazelnut = {
-	text : `Hazelnut Ice Cream\n`,
-	cost : 5.99
-}
-/*
-const templates = [
+const template_button_data = [
 {
-	id: "Chocolate",
-	text : `Chocolate Ice Cream\n`,
-	cost : 9.99
+id: "Chocolate",
+text : `Chocolate Ice Cream\n`,
+cost : 9.99
 },
 {
-	id: "Strawberry",
-	text : `Strawberry Ice Cream\n`,
-	cost : 7.99
+id: "Strawberry",
+text : `Strawberry Ice Cream\n`,
+cost : 7.99
 },
 {
-	id: "Hazelnut",
-	text : `Hazelnut Ice Cream\n`,
-	cost : 5.99
+id: "Hazelnut",
+text : `Hazelnut Ice Cream\n`,
+cost : 5.99
 },
-]*/
+]
 
 //iniitial set up of the template
 template_textarea.value = `Name:Joe Blogs
@@ -228,6 +213,19 @@ const update_title = () => {
 }
 
 update_title() //set default title on page open
+
+const add_template_button_on_click_event = ({text, system, issue}) => {
+	template_textarea.value += `${text}`
+	title_system = system
+	title_issue = issue
+	update_title()
+}
+for (let template_button of template_button_data) {
+	const button = document.createElement("button")
+	button.innerHTML = template_button.id
+	button.addEventListener("click", () => add_template_button_on_click_event(template_button))
+	text_buttons.appendChild(button)
+}
 
 const add_chocolate_text = () => {
 	template_textarea.value += `$${chocolate.cost}:	${chocolate.text}`
