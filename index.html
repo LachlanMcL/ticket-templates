@@ -10,6 +10,8 @@
 					--accent-green-hover: #6ee87f;
 					--accent-red: #c15b5b;
 					--accent-red-hover: #e36d6d;
+					--accent-yellow: #e0b300;
+					--accent-yellow-hover: #ffdf4d;
 					--text-light: #ffffff;
 					--text-muted: #cfcfcf;
 					--border-focus: #0470E2;
@@ -141,6 +143,19 @@
 				.utility-buttons button:hover {
 					background-color: var(--accent-red-hover);
 				}
+.settings-buttons {
+	margin-top: auto;
+}
+
+.settings-buttons button {
+	background-color: var(--accent-yellow);
+}
+
+.settings-buttons button:hover {
+	background-color: var(--accent-yellow-hover);
+}
+
+
 			</style>
 		</head>
 		<body class="black-grid-background">
@@ -156,6 +171,13 @@
 							<button onclick="send_email()">email receipt</button>
 						</div>
 						<div class="grid-buttons" id="text-buttons">
+						</div>
+						<div class="settings-buttons grid-buttons">
+							<button id="new-template-button">New Template</button>
+							<div class="like-button-div">
+								<label for="upload-template-button" class="btn">Upload Template</label>
+								<input id="upload-template-button" style="display:none;" type="file" accept=".json">
+							</div>
 						</div>
 					</div>
 				</div>
